@@ -1,0 +1,22 @@
+[package]
+name = "netbox-rwhoisd"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+rwhois-server = { git = "https://github.com/ogital-net/rwhois-server", branch = "main" }
+netbox-client = { path = "../netbox-client" }
+
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal", "time"] }
+futures = "0.3"
+futures-util = "0.3"
+
+getopt-iter = "1"
+moka = { version = "0.12", features = ["future"] }
+
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+thiserror = "2"
+ipnetwork = "0.21"
+hostname = "0.4"
